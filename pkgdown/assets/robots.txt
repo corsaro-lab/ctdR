@@ -1,4 +1,4 @@
-# ctdR - https://luigicorsaro.com/ctdR/
+# ctdR - https://corsaro-lab.github.io/ctdR/
 # Crawlers read robots.txt only at the host root, so this file is not the one
 # that counts: the live rules and the Sitemap line for this site are in
 # https://luigicorsaro.com/robots.txt. It is kept so that the published
@@ -21,4 +21,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://luigicorsaro.com/ctdR/sitemap.xml
+Sitemap: https://corsaro-lab.github.io/ctdR/sitemap.xml

@@ -58,10 +58,16 @@ jobs:
       # documentation, and the site build died on a dependency the
       # package had already dropped. Bump this again if the library ever
       # needs to be rebuilt from scratch.
+      # BH is pinned because BiocParallel 1.46.0 does not compile against
+      # BH 1.93.0-1: its bundled boost_patch_1_87 calls an interprocess
+      # API that the newer Boost headers changed. A build with no cached
+      # library compiles BiocParallel from source and stops there.
+      # Remove the pin once BiocParallel builds against the current BH.
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: |
             any::pkgdown
+            BH@1.87.0-1
             local::.
           needs: website
           cache-version: 2

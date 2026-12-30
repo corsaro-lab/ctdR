@@ -35,6 +35,15 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      # CRAN packages come from the snapshot of 2026-12-13, the day before
+      # BH 1.93.0-1 was published. BiocParallel 1.46.0 does not compile
+      # against that release: its bundled boost_patch_1_87 calls an
+      # interprocess API that the newer Boost headers changed, and a build
+      # with no cached library stops there. setup-r keeps an RSPM value
+      # that is already set instead of pointing it to "latest". The path
+      # names the Ubuntu release of the runner (resolute, 26.04). Remove
+      # this variable once BiocParallel builds against the current BH.
+      RSPM: https://packagemanager.posit.co/cran/__linux__/resolute/2026-12-13
     steps:
       # Full history: tools/seo_postprocess.R dates each sitemap entry with
       # the last commit that touched the page source.
@@ -58,16 +67,10 @@ jobs:
       # documentation, and the site build died on a dependency the
       # package had already dropped. Bump this again if the library ever
       # needs to be rebuilt from scratch.
-      # BH is pinned to 1.90.0-1 because BiocParallel 1.46.0 does not compile against
-      # BH 1.93.0-1: its bundled boost_patch_1_87 calls an interprocess
-      # API that the newer Boost headers changed. A build with no cached
-      # library compiles BiocParallel from source and stops there.
-      # Remove the pin once BiocParallel builds against the current BH.
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: |
             any::pkgdown
-            BH@1.90.0-1
             local::.
           needs: website
           cache-version: 2
